@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Personalized Video</title>
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@anam-ai/js-sdk/+esm";
+    // Get the token from the URL (?token=xxx)
+    const params = new URLSearchParams(window.location.search);
+    const sessionToken = params.get("token");
+    if (sessionToken) {
+      (async () => {
+        const anamClient = createClient(sessionToken);
+        await anamClient.streamToVideoElement("video-element-id");
+      })();
+    }
+  </script>
+  <style>
+    body { font-family: sans-serif; background: #f7f7fb; display: flex; flex-direction: column; align-items: center; margin-top: 50px;}
+    h2 { color: #242c37; margin-bottom: 24px;}
+    video { width: 100%; max-width: 440px; border-radius: 18px; box-shadow: 0 8px 36px #dbeafe;}
+    .info { margin: 16px 0 28px 0; color: #60708a; font-size: 1.08em;}
+  </style>
+</head>
+<body>
+  <h2>Your personalized video message</h2>
+  <div class="info">This video was created just for you using AI ✨</div>
+  <video id="video-element-id" autoplay playsinline></video>
+</body>
+</html>
